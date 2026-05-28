@@ -1,0 +1,35 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    // Definimos la contraseña correcta y el contador de intentos
+    const string CONTRASEÑA_CORRECTA = "Hermanita";
+    int intentos_restantes = 3;
+    string intento_usuario;
+
+    cout << "=== SISTEMA DE SEGURIDAD ===" << endl;
+
+    while (intentos_restantes > 0) {
+        // Pedir la contraseña al usuario
+        cout << "Introduce la contrasena (Intentos restantes: " << intentos_restantes << "): ";
+        cin >> intento_usuario;
+
+        // Validar si la contraseña es correcta
+        if (intento_usuario == CONTRASEÑA_CORRECTA) {
+            cout << "\n¡Acceso concedido! Bienvenido al sistema. 🔓" << endl;
+            return 0; // Termina el programa con éxito
+        } else {
+            intentos_restantes--; // Restamos un intento
+            
+            if (intentos_restantes > 0) {
+                cout << "Contrasena incorrecta. Intentalo de nuevo.\n" << endl;
+            } else {
+                cout << "\n❌ Acceso denegado. Has agotado tus 3 intentos. Sistema bloqueado." << endl;
+            }
+        }
+    }
+
+    return 0;
+}
