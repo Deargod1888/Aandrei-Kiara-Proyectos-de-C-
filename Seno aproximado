@@ -1,0 +1,33 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double x, seno = 0;
+    int n = 10; // cantidad de terminos
+
+    cout << "Ingrese el angulo en grados (-90 a 90): ";
+    cin >> x;
+
+    if(x < -90 || x > 90) {
+        cout << "Angulo fuera de rango" << endl;
+        return 0;
+    }
+
+    // Convertir a radianes
+    x = x * 3.1416 / 180;
+
+    double termino = x;
+    int signo = 1;
+
+    for(int i = 1; i <= n; i++) {
+        seno += signo * termino;
+
+        termino = termino * x * x / ((2*i)*(2*i+1));
+        signo *= -1;
+    }
+
+    cout << "Seno aproximado: " << seno << endl;
+
+    return 0;
+}
